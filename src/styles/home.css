@@ -605,19 +605,19 @@
 
     .qs-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 36px;
-      align-items: start;
+      align-items: stretch;
     }
 
     .qs-title {
       font-family: var(--sans);
       font-weight: 600;
-      font-size: clamp(2.2rem, 3.25vw, 3.1rem);
-      line-height: 1.06;
+      font-size: clamp(2rem, 3vw, 2.9rem);
+      line-height: 1.08;
       letter-spacing: -0.03em;
       color: var(--ink);
-      max-width: 13.5ch;
+      max-width: none;
     }
 
     .qs-col {
@@ -1962,4 +1962,16 @@
 
 .submit-btn:not(.militante-btn)::before {
   background: linear-gradient(135deg, #E51C54 0%, #F195B8 100%);
+}
+
+
+/* "país desde el Sur" en degradado verde, claro a oscuro */
+.qs-grad-green {
+  padding-right: .08em;
+  margin-right: -.08em;
+  background: linear-gradient(90deg, #9DC395 0%, #1E7E52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
