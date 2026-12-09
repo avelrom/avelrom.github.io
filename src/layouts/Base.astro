@@ -1,0 +1,41 @@
+---
+import { ClientRouter } from 'astro:transitions';
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Sumar Andalucía: por una tierra de derechos y cuidados. Propuestas, noticias y cómo sumarte.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sumar Andalucía" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://avelrom.github.io/assets/og-general.jpg" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://avelrom.github.io/assets/og-general.jpg" />
+    <link id="favicon" rel="icon" type="image/svg+xml" href="/assets/marca/monograma-rosa-s.svg?v=1" />
+    <script is:inline data-astro-rerun>(function(){var f=["/assets/marca/monograma-rosa-s.svg?v=1","/assets/marca/monograma-verde-s.svg?v=1"];document.getElementById("favicon").href=f[Math.floor(Math.random()*f.length)];})();</script>
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+    <script defer src="/js/participation-modals.js"></script>
+    <script defer src="/js/signup-forms.js"></script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+/* Ajustes para alinear Voluntarias con la portada: tipografía, tokens y campos */
+    @font-face {
+      font-family: 'Roobert TRIAL';
+      src: url('/assets/Roobert-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Roobert TRIAL';
+      src: url('/assets/Roobert-Medium.otf') format('opentype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Roobert TRIAL';
+      src: url('/assets/Roobert-TRIAL-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Roobert Mono TRIAL';
+      src: url('/assets/RoobertMono-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Roobert Mono TRIAL';
+      src: url('/assets/RoobertMono-Medium.otf') format('opentype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Roobert Mono TRIAL';
+      src: url('/assets/RoobertMono-SemiBold.otf') format('opentype');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --ink-strong: #111111;
+      --ink-soft: #2e3134;
+      --muted: #6c7074;
+      --line: #e2e2df;
+      --line-strong: #c9c9c6;
+      --magenta: #e51c55;
+      --sans: 'Roobert TRIAL', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'Roobert Mono TRIAL', ui-monospace, SFMono-Regular, monospace;
+      --font-sans: 'Roobert TRIAL', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --wrap: 1360px;
+    }
+
+    /* Campos y textos (como la portada) */
+    .field__input {
+      height: 42px;
+      font-size: 13.5px;
+      border-radius: 2px;
+      border-color: var(--line);
+      font-family: var(--sans);
+    }
+
+    .field__input::placeholder {
+      color: var(--muted);
+    }
+
+    .field__input:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .intro__paragraph {
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .consent,
+    .form-note,
+    .content__site-link {
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .consent__link {
+      color: var(--ink);
+    }
+
+
+    /* Titular del póster: Roobert SemiBold y entrada escalonada de las líneas (sin máquina de escribir) */
+    .hero-poster__headline {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: clamp(2.1rem, 3.3vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-poster__headline .hero-poster__line {
+      display: block;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: lineIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-poster__headline .hero-poster__line:nth-child(1) { animation-delay: 0.1s; }
+    .hero-poster__headline .hero-poster__line:nth-child(2) { animation-delay: 0.3s; }
+    .hero-poster__headline .hero-poster__line:nth-child(3) { animation-delay: 0.48s; }
+    .hero-poster__headline .hero-poster__line:nth-child(4) { animation-delay: 0.66s; }
+    .hero-poster__headline .hero-poster__line:nth-child(5) { animation-delay: 0.84s; }
+    .hero-poster__headline .hero-poster__line:nth-child(6) { animation-delay: 1.02s; }
+
+    .hero-poster__headline .tw-select {
+      font-weight: 600;
+    }
+
+    @keyframes lineIn {
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-poster__headline .hero-poster__line {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+    }
+
+    /* Que todo quepa en una pantalla de escritorio sin desplazarse */
+    @media (width >= 900px) {
+      .content {
+        padding-top: 1.25rem;
+        padding-bottom: 1rem;
+      }
+
+      .intro__body {
+        gap: 0.75rem;
+      }
+
+      .field__input {
+        height: 40px;
+      }
+
+      .content__field {
+        margin-bottom: 0.5rem;
+      }
+
+      .content__form-note {
+        margin-top: 0.5rem;
+      }
+
+      .content__site-link {
+        margin-top: 0.5rem;
+      }
+    }
+
+    @media (max-height: 760px) and (width >= 900px) {
+      .intro__paragraph {
+        line-height: 1.45;
+      }
+    }
+
+    /* "sin fascismo." con degradado rosa en lugar de bloque plano */
+    .hero-poster__headline .tw-select::before {
+      background: linear-gradient(135deg, #E51C54 0%, #F195B8 100%);
+    }
