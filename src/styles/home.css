@@ -1975,3 +1975,24 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
+
+
+/* Precio bajo el botón de militancia */
+.militante-price {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+
+/* "soluciones reales" en degradado rosa */
+.sol-grad-pink {
+  padding-right: .08em;
+  margin-right: -.08em;
+  background: linear-gradient(90deg, #E51C54 0%, #F195B8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
