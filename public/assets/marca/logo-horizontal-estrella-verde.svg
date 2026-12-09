@@ -12,7 +12,7 @@
     <!-- Gradiente horario de las 9 a las 3 sobre la estrella: #E51C54 -> #1E7E52 -->
     <linearGradient id="g-9-3" gradientUnits="objectBoundingBox" x1="0" y1="0.5" x2="1" y2="0.5"><stop offset="0%" stop-color="#1E7E52"/><stop offset="100%" stop-color="#9DC395"/></linearGradient>
   </defs>
-  <g fill="url(#g-9-3)" filter="url(#grano)">
+  <g fill="#1E7E52">
     <path d="M 31.35 0.00 L 41.97 -10.62 L 41.97 -31.05 L 62.61 -31.05 L 77.00 -45.74 L 91.39 -31.05 L 112.03 -31.05 L 112.03 -10.62 L 122.65 0.00 L 112.84 0.00 L 105.70 -7.14 L 105.70 -23.90 L 88.69 -23.90 L 77.00 -35.53 L 65.31 -23.90 L 48.30 -23.90 L 48.30 -7.14 L 41.16 0.00 Z" />
   </g>
   <g fill="#111111">
